@@ -236,7 +236,7 @@ Mai jos este prezentată matricea de confuzie realizată în urma predicției:<b
 ![image](https://user-images.githubusercontent.com/63421754/124273025-2e8c3180-db48-11eb-9f46-db8413b83b79.png)<br>
 Modelul optim are o acuratețe de 76,47% asupra setului de test, mai slab decât regresia logistică.
 ### c.	Arbori de clasificare
-**c1) Arbori utilizând abordarea CART**
+### c1) Arbori utilizând abordarea CART
 Am realizat arborele folosind funcția rpart, având ca formulă atributul is_canceled în funcție de restul atributelor din setul de date și metoda class, având în vedere faptul că aceasta va realiza o clasificare. Arborele rezultat este mai jos:<br>
 ![image](https://user-images.githubusercontent.com/63421754/124273084-41066b00-db48-11eb-9d9e-60e9f784c781.png)<br>
 
@@ -246,9 +246,9 @@ Următorul criteriu este lead_time, timpul de așteptare care nu depășește 11
 
 Putem concluziona astfel: dacă rezervarea este de tip No deposit/Refundable și timpul de așteptare nu depășește 12 zile, atunci rezervarea nu va fi anulată, sau dacă aceasta depășește 12 zile, iar presoana care face rezervarea nu și-a mai anulat rezervări în trecut, atunci nu o va anula nici atunci, însă, dacă aceasta și-a mai anulat rezervari atunci, cel mai probabil o va face și de data aceasta. Dacă rezervarea este de tip Non Refund atunci, aceasta va fi anulată.<br>
 ![image](https://user-images.githubusercontent.com/63421754/124273247-70b57300-db48-11eb-9704-d9403f9c410e.png)<br>
-Modelul are o acuratețe de 76,91% și un P-value bun, arătând că acesta este o metodă de clasificare destul de bună. Totuși, nu se deosebește prea mult de modelele anterioare, no information rate și P-value au aceeași valoare cu modelul Naive Bayes, iar acuratețea nu este decât cu foarte puțin (0.47) mai mare.
+Modelul are o acuratețe de 76,91% și un P-value bun, arătând că acesta este o metodă de clasificare destul de bună. Totuși, nu se deosebește prea mult de modelele anterioare, no information rate și P-value au aceeași valoare cu modelul Naive Bayes, iar acuratețea nu este decât cu foarte puțin (0.47) mai mare.<br>
 
-**c2) Arbori utilizând entropia**
+### c2) Arbori utilizând entropia
 Am creat un nou arbore de clasificare folosind entropia. Astfel, cu ajutorul comenzii tree și utilizând formula is_canceled în funcție de restul atributelor.<br>
 ![image](https://user-images.githubusercontent.com/63421754/124273286-7ad77180-db48-11eb-8cea-d2be5c86f86f.png)<br>
 	
@@ -265,7 +265,7 @@ Acuratețea modelului nu este mai mare decât cea a arborelui anterior, ba chiar
 Astfel, acesta realizează 25 de bag-uri, având o eroare out-of-bag de 0.1876, ceea ce înseamna o acuratețe de 82%.<br>
 ![image](https://user-images.githubusercontent.com/63421754/124273475-b96d2c00-db48-11eb-985b-a1cdbe37b927.png)<br>
 Modelul are o acuratețe de 82.02%,  mult mai bună decât modelele anterioare. De asemenea, specificitatea este și ea mult mai bună decât cea a modelelor realizate până acum.
-**d2) Random Forest**
+### d2) Random Forest
 La fel ca la modelele anterioare am utilizat formula is_canceled în funcție de restul variabilelor.<br>
 ![image](https://user-images.githubusercontent.com/63421754/124273528-cbe76580-db48-11eb-85cc-1dc1e5c0bc8f.png)<br>
 
