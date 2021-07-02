@@ -185,24 +185,26 @@ Hotel bookings conține 32 de coloane:
 </table>
 
 Întrucât setul de date are destul de multe coloane, pentru a avea o imagine de ansamblu asupra datelor am utilizat funcția <b>skim()</b>. Astfel, există 2 categorii de coloane în setul de date: numerice (18) și de tip factor (14).<br>
-![image](https://user-images.githubusercontent.com/63421754/124263778-5b3a4c00-db3c-11eb-9070-3a6ecd4ce656.png)
-În cadrul coloanelor de tip factor (din imaginea de mai jos) se observă faptul că nu sunt date lipsă. De asemenea, pentru fiecare coloană, se dă exact numărul de valori apărute. În cazul coloanei meal, aceasta ia valori și pentru SC și pentru Undefined care, în esență, înseamnă același lucru. Prin urmare, acestea ar putea fi combinate. 
-La o privire mai amănunțită asupra coloanelor market_segment și distribution_channel se observă faptul că există valori nedefinite, care vor putea fi șterse. 
+![image](https://user-images.githubusercontent.com/63421754/124263778-5b3a4c00-db3c-11eb-9070-3a6ecd4ce656.png)<br>
+În cadrul coloanelor de tip factor (din imaginea de mai jos) se observă faptul că nu sunt date lipsă. De asemenea, pentru fiecare coloană, se dă exact numărul de valori apărute. În cazul coloanei <i>meal</i>, aceasta ia valori și pentru <i>SC</i> și pentru <i>Undefined</i> care, în esență, înseamnă același lucru. Prin urmare, acestea ar putea fi combinate. <br>
+![image](https://user-images.githubusercontent.com/63421754/124264338-02b77e80-db3d-11eb-8ebf-4f3ae8e1054c.png)<br>
+La o privire mai amănunțită asupra coloanelor <i>market_segment</i> și <i>distribution_channel</i> se observă faptul că există valori nedefinite, care vor putea fi șterse. <br>
+![image](https://user-images.githubusercontent.com/63421754/124264401-1531b800-db3d-11eb-95ab-00373ec41d12.png)<br>
+În cadrul coloanelor numerice există 4 valori lipsă pentru atributul <i>children</i>. Tot aici apar și valoarea medie, deviația standard, valorile quantile, alături de histograma fiecărei variabile. În cadrul histogramelor, se observă faptul că o mare parte dintre acestea sunt asimetrice, având o distribuție înclinată spre stânga, cu o coadă destul de lungă.<br>
+![image](https://user-images.githubusercontent.com/63421754/124264499-385c6780-db3d-11eb-8535-03e61945a7bc.png)<br>
 
-
-
-
-În cadrul coloanelor numerice există 4 valori lipsă pentru atributul children. Tot aici apar și valoarea medie, deviația standard, valorile quantile, alături de histograma fiecărei variabile. În cadrul histogramelor, se observă faptul că o mare parte dintre acestea sunt asimetrice, având o distribuție înclinată spre stânga, cu o coadă destul de lungă.
-Astfel, în vederea curățării datelor am decis:
--	 Eliminarea înregistrărilor pentru care market_segment sau distribution_channel ia valori nedefinite;
--	Adunarea coloanelor children și babies astfel încât aceasta să conțănă numărul total de copii pentru fiecare rezervare;
--	Schimbarea coloanei is¬_canceled în „Yes” sau „No” în funcție de valorile de 0 sau 1 pe care aceasta le ia pentru fiecare înregistare;
--	În cadrul coloanei meal, aceasta va lua valoarea SC în cazul în care aceasta are valoarea Undefined;
--	Atributul company va lua valoarea „No” dacă aceasta este nulă, sau „Yes” dacă nu este, semnificând faptul că rezervarea respectivă a fost făcută printr-o companie sau nu;
--	Adăugarea unei coloane total_nights_stays ca sumă între stays_in weekend_nights și stays_in_week_nights, semnificând totalul de nopți rezervate;
--	Adăugarea unei coloane noi stay_total_cost ca produs între coloana de mai sus, total_nights_stays și adr, semnificând costul total al rezervării;
--	Eliminarea coloanelor babies, stays_in_weeken_nights, stays_in_week_nights, reservation_status_date, reservation_status, arrival_date_day_of_month, arrival_date_year, arrival_date_week_number, assigned_room_type, country, total_of_special_requests, booking_changes, required_car_parking_spaces;
-La final rămân 21 de coloane.
+Astfel, în vederea curățării datelor am decis:<br>
+<ul>
+<li>Eliminarea înregistrărilor pentru care <i>market_segment</i> sau <i>distribution_channel</i> ia valori nedefinite;</li>
+<li>Adunarea coloanelor <i>children</i> și <i>babies</i> astfel încât aceasta să conțănă numărul total de copii pentru fiecare rezervare</li>
+<li>Schimbarea coloanei <i>is_canceled</i> în „Yes” sau „No” în funcție de valorile de 0 sau 1 pe care aceasta le ia pentru fiecare înregistare</li>
+<li>În cadrul coloanei <i>meal</i>, aceasta va lua valoarea SC în cazul în care aceasta are valoarea Undefined</li>
+<li>Atributul <i>company</i> va lua valoarea „No” dacă aceasta este nulă, sau „Yes” dacă nu este, semnificând faptul că rezervarea respectivă a fost făcută printr-o companie sau nu</li>
+<li>Adăugarea unei coloane <i>total_nights_stays</i> ca sumă între <i>stays_in weekend_nights</i> și <i>stays_in_week_nights</i>, semnificând totalul de nopți rezervate</li>
+<li>Adăugarea unei coloane noi <i>stay_total_cost</i> ca produs între coloana de mai sus, <i>total_nights_stays</i> și <i>adr</i>, semnificând costul total al rezervării</li>
+<li>Eliminarea coloanelor <i> babies,stays_in_weeken_nights, stays_in_week_nights, reservation_status_date, reservation_status, arrival_date_day_of_month, arrival_date_year, arrival_date_week_number, assigned_room_type, country, total_of_special_requests, booking_changes, required_car_parking_spaces</i></li>
+</ul>
+La final rămân 21 de coloane.<br>
 ## 3.	Rezultate și discuții
 Pentru început am realizat matricile de corelație atât pentru rezervările neanulate, cât și pentru cele anulate (prezentate mai jos) pentru a vedea dacă atributele sunt independente între ele. Se observă astfel că atributele sunt mai corelate în cazul rezervărilor neanulate.
 Există anumite corelații pozitive între :
