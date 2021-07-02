@@ -185,9 +185,7 @@ Hotel bookings conține 32 de coloane:
 </table>
 
 Întrucât setul de date are destul de multe coloane, pentru a avea o imagine de ansamblu asupra datelor am utilizat funcția <b>skim()</b>. Astfel, există 2 categorii de coloane în setul de date: numerice (18) și de tip factor (14).<br>
- 
-
-
+![image](https://user-images.githubusercontent.com/63421754/124263778-5b3a4c00-db3c-11eb-9070-3a6ecd4ce656.png)
 În cadrul coloanelor de tip factor (din imaginea de mai jos) se observă faptul că nu sunt date lipsă. De asemenea, pentru fiecare coloană, se dă exact numărul de valori apărute. În cazul coloanei meal, aceasta ia valori și pentru SC și pentru Undefined care, în esență, înseamnă același lucru. Prin urmare, acestea ar putea fi combinate. 
 La o privire mai amănunțită asupra coloanelor market_segment și distribution_channel se observă faptul că există valori nedefinite, care vor putea fi șterse. 
 
